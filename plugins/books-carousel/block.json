@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blogfeatures/books-carousel",
+	"title": "Karuzela książek",
+	"category": "widgets",
+	"icon": "book-alt",
+	"description": "Przewijana karuzela kafelków z książkami. Każdy blok ma własną listę.",
+	"keywords": [ "carousel", "karuzela", "książki", "books", "slider" ],
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": []
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./editor.js",
+	"editorStyle": "file:./editor.css",
+	"style": "file:./books-carousel.css",
+	"viewScript": "file:./view.js"
+}

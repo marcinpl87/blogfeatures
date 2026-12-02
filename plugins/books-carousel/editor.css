@@ -1,0 +1,98 @@
+.bf-books-editor-hint {
+	margin: 0 0 12px;
+	color: #757575;
+}
+
+.bf-books-editor > div:nth-child(2) {
+	margin-bottom: 12px;
+}
+
+.bf-books-editor-item {
+	margin: 0 0 8px;
+	padding: 8px 12px;
+	border: 1px solid #dcdcde;
+	background: #fff;
+}
+
+.bf-books-editor-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.bf-books-editor-thumb {
+	flex: none;
+	width: 28px;
+	height: 36px;
+	border-radius: 2px;
+	background: #f0f0f1;
+	object-fit: cover;
+}
+
+.bf-books-editor-toggle {
+	flex: 1;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+	text-align: left;
+	cursor: pointer;
+	overflow-wrap: anywhere;
+}
+
+.bf-books-editor-toggle:hover,
+.bf-books-editor-toggle:focus {
+	text-decoration: underline;
+}
+
+.bf-books-editor-actions {
+	display: flex;
+	flex: none;
+	gap: 2px;
+}
+
+.bf-books-editor-fields {
+	margin-top: 12px;
+}
+
+.bf-books-editor-fields > * + * {
+	margin-top: 12px;
+}
+
+.bf-books-editor-row {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 12px;
+}
+
+.bf-books-editor-image {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.bf-books-editor-image > img {
+	flex: none;
+	width: 72px;
+	max-height: 108px;
+	border-radius: 2px;
+	object-fit: contain;
+	background: #f0f0f1;
+}
+
+.bf-books-editor-image-controls {
+	flex: 1;
+	min-width: 0;
+}
+
+.bf-books-editor-image-controls > * + * {
+	margin-top: 8px;
+}
+
+.bf-books-editor > .components-button.is-primary {
+	margin-top: 4px;
+}

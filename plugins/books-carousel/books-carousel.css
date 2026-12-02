@@ -1,0 +1,289 @@
+.bf-books {
+	--bf-books-cream: #faf8f3;
+	--bf-books-sand: #eae0cc;
+	--bf-books-bronze: #9e7b4f;
+	--bf-books-ink: #1f2e3d;
+	--bf-books-muted: #5c6670;
+	--bf-books-olive: #4f6f36;
+	--bf-books-olive-hover: #435e2d;
+	--bf-books-border: #ebe6dc;
+	--bf-books-gap: 24px;
+	--bf-books-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+	container-type: inline-size;
+	color: var(--bf-books-ink);
+}
+
+.bf-books *,
+.bf-books *::before,
+.bf-books *::after {
+	box-sizing: border-box;
+}
+
+.bf-books-heading {
+	margin: 0 0 1rem;
+	font-family: var(--bf-books-serif);
+}
+
+.bf-books-frame {
+	position: relative;
+}
+
+/* Track */
+.bf-books-track {
+	display: flex;
+	gap: var(--bf-books-gap);
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+	padding: 8px 0;
+}
+
+.bf-books-track::-webkit-scrollbar {
+	display: none;
+}
+
+/* Cards: 1 per view, then 2, 3, 4 as the block itself gets wider. */
+.bf-books-card {
+	flex: none;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 16px;
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: 0 4px 20px -4px rgba(31, 46, 61, 0.06);
+	scroll-snap-align: start;
+	transition: box-shadow 0.2s;
+}
+
+.bf-books-card:hover {
+	box-shadow: 0 10px 28px -6px rgba(31, 46, 61, 0.12);
+}
+
+@container (min-width: 520px) {
+	.bf-books-card {
+		width: calc((100% - var(--bf-books-gap)) / 2);
+	}
+}
+
+@container (min-width: 780px) {
+	.bf-books-card {
+		width: calc((100% - 2 * var(--bf-books-gap)) / 3);
+	}
+}
+
+@container (min-width: 1040px) {
+	.bf-books-card {
+		width: calc((100% - 3 * var(--bf-books-gap)) / 4);
+	}
+}
+
+/* Image box */
+.bf-books-media {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 340px;
+	margin-bottom: 16px;
+	padding: 48px 16px 16px;
+	border-radius: 12px;
+	background: #fff;
+}
+
+/* The whole cover always shows: it shrinks to fit the box and is never cropped or stretched. */
+.bf-books-img {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: min(260px, 100%);
+	border-radius: 4px;
+	box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+.bf-books-tag,
+.bf-books-price {
+	position: absolute;
+	top: 12px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	max-width: calc(50% - 16px);
+	padding: 4px 10px;
+	border-radius: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.33;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.bf-books-tag {
+	left: 12px;
+	background: var(--bf-books-sand);
+	color: #6b502f;
+}
+
+.bf-books-tag svg {
+	flex: none;
+	width: 12px;
+	height: 12px;
+}
+
+.bf-books-price {
+	right: 12px;
+	background: var(--bf-books-cream);
+	color: var(--bf-books-ink);
+	border: 1px solid var(--bf-books-border);
+	letter-spacing: -0.01em;
+}
+
+/* Text */
+.bf-books-text {
+	padding: 0 4px;
+}
+
+.bf-books-author {
+	margin: 0 0 4px;
+	color: var(--bf-books-bronze);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.bf-books-title {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	min-height: 3.5rem;
+	margin: 0 0 8px;
+	overflow: hidden;
+	color: var(--bf-books-ink);
+	font-family: var(--bf-books-serif);
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.375;
+}
+
+.bf-books-desc {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 4;
+	min-height: 4rem;
+	margin: 0 0 16px;
+	overflow: hidden;
+	color: var(--bf-books-muted);
+	font-size: 12px;
+	line-height: 1.625;
+}
+
+/* Footer button */
+.bf-books-footer {
+	padding-top: 12px;
+	border-top: 1px solid rgba(235, 230, 220, 0.8);
+}
+
+.bf-books .bf-books-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	padding: 10px 16px;
+	border-radius: 8px;
+	background: var(--bf-books-olive);
+	color: #fff;
+	font-size: 14px;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color 0.2s;
+}
+
+.bf-books .bf-books-button:hover,
+.bf-books .bf-books-button:focus-visible {
+	background: var(--bf-books-olive-hover);
+	color: #fff;
+}
+
+/* Arrows */
+.bf-books .bf-books-nav {
+	position: absolute;
+	top: 50%;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--bf-books-olive);
+	border-radius: 50%;
+	background: var(--bf-books-olive);
+	color: #fff;
+	box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+	cursor: pointer;
+	transform: translateY(-50%);
+	transition: all 0.2s;
+}
+
+.bf-books .bf-books-nav svg {
+	width: 20px;
+	height: 20px;
+}
+
+.bf-books .bf-books-nav:hover {
+	background: var(--bf-books-olive-hover);
+	transform: translateY(-50%) scale(1.05);
+}
+
+.bf-books .bf-books-nav:active {
+	transform: translateY(-50%) scale(0.95);
+}
+
+.bf-books .bf-books-nav:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 2px rgba(158, 123, 79, 0.5);
+}
+
+.bf-books .bf-books-nav:disabled {
+	opacity: 0.3;
+	pointer-events: none;
+	box-shadow: none;
+}
+
+.bf-books-nav--prev {
+	left: 0;
+}
+
+.bf-books-nav--next {
+	right: 0;
+}
+
+@container (min-width: 1040px) {
+	.bf-books-nav--prev {
+		left: -20px;
+	}
+
+	.bf-books-nav--next {
+		right: -20px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bf-books-track {
+		scroll-behavior: auto;
+	}
+
+	.bf-books-card,
+	.bf-books .bf-books-nav {
+		transition: none;
+	}
+}
