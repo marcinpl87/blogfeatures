@@ -45,3 +45,20 @@ An agent edits pages and posts through the WordPress REST API. The MCP server ru
 - `WP_APP_PASSWORD` is an application password for that user. It is not the password used to sign in to wp-admin.
 
 To create the application password, open wp-admin and go to Users, then Profile. In Application Passwords, type a name such as `Cursor` and click Add New Application Password. Copy the value WordPress shows. It is shown only once. The site must be served over HTTPS, or the Application Passwords section does not appear. An Editor account is enough when the agent only changes content.
+
+Local WordPress
+===============
+
+These steps assume WordPress is installed in `~/sites/wp`. If yours is in a different directory, use that path instead in the commands below.
+
+The site is served with the WP-CLI built-in server on port 8888:
+
+    cd ~/sites/wp && wp server --port=8888
+
+Open http://127.0.0.1:8888 for the site and http://127.0.0.1:8888/wp-admin for the dashboard. Stop the server with `Ctrl+C`.
+
+The site address saved in WordPress is `http://127.0.0.1:8888`, so use this port. Using a different port breaks links and redirects.
+
+The site needs the local MySQL or MariaDB database (`DB_HOST` is `localhost`). If the page shows a database connection error, start the database first:
+
+    sudo systemctl start mysql

@@ -1,0 +1,106 @@
+.bf-timeline-editor-hint {
+	margin: 0 0 12px;
+	color: #757575;
+}
+
+.bf-timeline-editor-item {
+	margin: 0 0 8px;
+	padding: 8px 12px;
+	border: 1px solid #dcdcde;
+	border-left: 4px solid #dcdcde;
+	background: #fff;
+}
+
+.bf-timeline-editor-item.is-highlighted {
+	border-left-color: #47c9e5;
+	background: linear-gradient(270deg, #fff 0%, #e6f6fb 100%);
+}
+
+.bf-timeline-editor-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.bf-timeline-editor-toggle {
+	flex: 1;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+	text-align: left;
+	cursor: pointer;
+	overflow-wrap: anywhere;
+}
+
+.bf-timeline-editor-toggle:hover,
+.bf-timeline-editor-toggle:focus {
+	text-decoration: underline;
+}
+
+.bf-timeline-editor-actions {
+	display: flex;
+	flex: none;
+	gap: 2px;
+}
+
+.bf-timeline-editor-fields {
+	margin-top: 12px;
+}
+
+.bf-timeline-editor-fields > * + * {
+	margin-top: 12px;
+}
+
+.bf-timeline-editor > .components-button.is-primary {
+	margin-top: 4px;
+}
+
+.bf-timeline-range .components-button {
+	height: auto;
+	min-height: 40px;
+}
+
+.bf-timeline-range-body {
+	width: 300px;
+	padding: 12px;
+}
+
+.bf-timeline-range-step {
+	margin: 0 0 8px;
+	color: #757575;
+}
+
+.bf-timeline-range-footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.bf-timeline-range-footer > div {
+	display: flex;
+	gap: 4px;
+}
+
+.bf-timeline-editor-item.is-past .bf-timeline-editor-toggle {
+	color: #757575;
+}
+
+.bf-timeline-editor-past {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 1px 6px;
+	border-radius: 2px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 12px;
+	font-weight: 400;
+	vertical-align: middle;
+}

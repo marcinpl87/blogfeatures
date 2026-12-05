@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blogfeatures/timeline",
+	"title": "Kalendarium (oś czasu)",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Oś czasu z wydarzeniami. Każdy blok ma własną listę wydarzeń.",
+	"keywords": [ "timeline", "kalendarium", "oś czasu", "wydarzenia", "events" ],
+	"attributes": {
+		"events": {
+			"type": "array",
+			"default": []
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./editor.js",
+	"editorStyle": "file:./editor.css",
+	"style": "file:./timeline.css"
+}
