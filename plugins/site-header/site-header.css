@@ -1,0 +1,113 @@
+/* Contact bar: phone, address, email. Colours come from the surrounding group. */
+.bf-hdr-contact {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 24px;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.bf-hdr-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: inherit;
+	text-decoration: none;
+}
+
+a.bf-hdr-item:hover,
+a.bf-hdr-item:focus-visible {
+	text-decoration: underline;
+}
+
+.bf-hdr-item svg {
+	flex: none;
+	width: 15px;
+	height: 15px;
+	fill: currentColor;
+}
+
+.bf-hdr-phone span {
+	font-weight: 500;
+}
+
+@media (max-width: 639px) {
+	.bf-hdr-address {
+		display: none;
+	}
+}
+
+@media (max-width: 767px) {
+	.bf-hdr-email {
+		display: none;
+	}
+}
+
+/* Logo */
+.bf-hdr-logo a {
+	display: inline-flex;
+	line-height: 0;
+}
+
+.bf-hdr-logo img {
+	width: auto;
+	max-width: 100%;
+	height: 64px;
+	object-fit: contain;
+}
+
+/* Social buttons */
+.bf-hdr-social {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.bf-hdr-social-label {
+	margin-right: 4px;
+	color: #8aa0ad;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+@media (max-width: 1023px) {
+	.bf-hdr-social-label {
+		display: none;
+	}
+}
+
+.bf-hdr-social a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	background: #efeeeb;
+	color: #182335;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.bf-hdr-social a:hover,
+.bf-hdr-social a:focus-visible {
+	background: #182335;
+	color: #fff;
+}
+
+.bf-hdr-social svg {
+	width: 16px;
+	height: 16px;
+	fill: currentColor;
+}
+
+/* Editor only: shown when a block has nothing to display yet. */
+.bf-hdr-hint {
+	margin: 0;
+	padding: 6px 10px;
+	border: 1px dashed currentColor;
+	font-size: 13px;
+	opacity: 0.8;
+}
