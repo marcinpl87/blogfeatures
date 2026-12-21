@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blogfeatures/timeline-next",
+	"title": "Najbliższe wydarzenie",
+	"category": "widgets",
+	"icon": "clock",
+	"description": "Najbliższe nadchodzące wydarzenie z bloku Kalendarium na tej samej stronie, z odliczaniem dni.",
+	"keywords": [ "kalendarium", "wydarzenie", "odliczanie", "countdown", "next event" ],
+	"usesContext": [ "postId" ],
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./editor.js",
+	"style": "blogfeatures-timeline-style",
+	"viewScript": "blogfeatures-timeline-view"
+}

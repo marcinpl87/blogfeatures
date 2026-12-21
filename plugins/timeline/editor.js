@@ -13,6 +13,18 @@
 	var Dropdown = components.Dropdown;
 	var DatePicker = components.DatePicker;
 	var BaseControl = components.BaseControl;
+	var SelectControl = components.SelectControl;
+	var PanelBody = components.PanelBody;
+	var InspectorControls = blockEditor.InspectorControls;
+
+	// Same keys and labels as timeline_categories() in timeline.php.
+	var CATEGORIES = [
+		{ value: '', label: '— bez kategorii —' },
+		{ value: 'szkolenie', label: 'Szkolenie' },
+		{ value: 'konferencja', label: 'Konferencja' },
+		{ value: 'mlodziez', label: 'Młodzież i studenci' }
+	];
+	var DEFAULT_LEGEND = 'Wydarzenia pod patronatem Living Stream Ministry';
 
 	// Same words and format as timeline_format_date_range() in timeline.php.
 	var MONTHS = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
@@ -161,6 +173,10 @@
 			url: '',
 			newTab: true,
 			highlighted: false,
+			category: '',
+			place: '',
+			inPoland: false,
+			online: false,
 			description: '',
 			startDate: '',
 			endDate: ''
@@ -262,7 +278,7 @@
 
 		var today = todayString();
 		var children = [
-			el('p', { className: 'bf-timeline-editor-hint', key: 'hint' }, 'Każde wydarzenie to jeden kafelek na osi czasu, w podanej kolejności. Wydarzenia, które już się zakończyły, nie są pokazywane na stronie. Ta lista należy tylko do tego bloku.')
+			el('p', { className: 'bf-timeline-editor-hint', key: 'hint' }, 'Każde wydarzenie to jeden kafelek. Na stronie wydarzenia są pogrupowane latami i miesiącami według daty rozpoczęcia, niezależnie od kolejności tej listy. Zakończone wydarzenia są ukryte, chyba że w ustawieniach bloku (panel boczny) włączysz „Pokazuj zakończone”. Ta lista należy tylko do tego bloku.')
 		];
 
 		events.forEach(function (event, index) {
@@ -279,17 +295,29 @@
 							patch(index, { startDate: startDate, endDate: endDate });
 						}
 					}),
+					el(SelectControl, {
+						label: 'Kategoria',
+						help: 'Etykieta na kafelku i filtr na stronie.',
+						value: event.category || '',
+						options: CATEGORIES,
+						onChange: setter(index, 'category'),
+						__nextHasNoMarginBottom: true,
+						__next40pxDefaultSize: true
+					}),
+					text('Miejsce', event.place, setter(index, 'place'), { placeholder: 'np. Warszawa (online), Anaheim, USA' }),
+					toggle('W Polsce', 'Pokazuj w filtrze „W Polsce”.', event.inPoland, setter(index, 'inPoland')),
+					toggle('Online', 'Pokazuj w filtrze „Online”.', event.online, setter(index, 'online')),
 					text('Link w tytule (opcjonalnie)', event.url, setter(index, 'url'), { placeholder: 'https://…', type: 'url' }),
 					event.url ? toggle('Otwieraj link w nowej karcie', null, event.newTab, setter(index, 'newTab')) : null,
 					el(TextareaControl, {
-						label: 'Opis',
-						help: 'Każda linia to osobny wiersz. Można użyć <a href="…">, <strong> i <em>.',
+						label: 'Dodatkowe informacje (opcjonalnie)',
+						help: 'Np. e-mail do zapisów. Każda linia to osobny wiersz. Można użyć <a href="…">, <strong> i <em>.',
 						value: event.description || '',
 						rows: 4,
 						onChange: setter(index, 'description'),
 						__nextHasNoMarginBottom: true
 					}),
-					toggle('Wyróżnij', 'Jasnoniebieskie tło kafelka.', event.highlighted, setter(index, 'highlighted'))
+					toggle('Wydarzenie LSM (wyróżnione)', 'Jasnoniebieskie tło kafelka, objaśnione legendą nad listą.', event.highlighted, setter(index, 'highlighted'))
 				);
 			}
 
@@ -307,7 +335,7 @@
 							setOpenIndex(expanded ? null : index);
 						}
 					}, (expanded ? '▾ ' : '▸ ') + eventName(event, index),
-						past ? el('span', { className: 'bf-timeline-editor-past' }, 'Zakończone – niewidoczne na stronie') : null
+						past ? el('span', { className: 'bf-timeline-editor-past' }, attributes.showPast ? 'Zakończone – wyszarzone na stronie' : 'Zakończone – niewidoczne na stronie') : null
 					),
 					el('div', { className: 'bf-timeline-editor-actions' },
 						el(Button, {
@@ -343,17 +371,31 @@
 			onClick: add
 		}, 'Dodaj wydarzenie'));
 
-		return el('div', blockProps, children);
+		var settings = el(InspectorControls, { key: 'settings' },
+			el(PanelBody, { title: 'Ustawienia kalendarium' },
+				toggle('Pokazuj zakończone', 'Zakończone wydarzenia zostają na stronie, wyszarzone, z etykietą „Zakończone”.', attributes.showPast, function (value) {
+					setAttributes({ showPast: value });
+				}),
+				el('div', { style: { height: 16 } }),
+				text('Legenda wyróżnionych wydarzeń', attributes.legend, function (value) {
+					setAttributes({ legend: value });
+				}, { help: 'Tekst obok jasnoniebieskiego kwadratu nad listą. Pusty = bez legendy.' })
+			)
+		);
+
+		return el('div', blockProps, [settings].concat(children));
 	}
 
 	blocks.registerBlockType('blogfeatures/timeline', {
 		title: 'Kalendarium (oś czasu)',
 		icon: 'calendar-alt',
 		category: 'widgets',
-		description: 'Oś czasu z wydarzeniami. Każdy blok ma własną listę wydarzeń.',
+		description: 'Kalendarium wydarzeń pogrupowane latami i miesiącami, z filtrami. Każdy blok ma własną listę wydarzeń.',
 		keywords: ['timeline', 'kalendarium', 'oś czasu', 'wydarzenia', 'events'],
 		attributes: {
-			events: { type: 'array', default: [] }
+			events: { type: 'array', default: [] },
+			showPast: { type: 'boolean', default: false },
+			legend: { type: 'string', default: DEFAULT_LEGEND }
 		},
 		supports: { html: false, align: ['wide', 'full'] },
 		edit: Edit,

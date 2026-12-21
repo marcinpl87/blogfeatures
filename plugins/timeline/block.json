@@ -5,12 +5,20 @@
 	"title": "Kalendarium (oś czasu)",
 	"category": "widgets",
 	"icon": "calendar-alt",
-	"description": "Oś czasu z wydarzeniami. Każdy blok ma własną listę wydarzeń.",
+	"description": "Kalendarium wydarzeń pogrupowane latami i miesiącami, z filtrami. Każdy blok ma własną listę wydarzeń.",
 	"keywords": [ "timeline", "kalendarium", "oś czasu", "wydarzenia", "events" ],
 	"attributes": {
 		"events": {
 			"type": "array",
 			"default": []
+		},
+		"showPast": {
+			"type": "boolean",
+			"default": false
+		},
+		"legend": {
+			"type": "string",
+			"default": "Wydarzenia pod patronatem Living Stream Ministry"
 		}
 	},
 	"supports": {
@@ -19,5 +27,6 @@
 	},
 	"editorScript": "file:./editor.js",
 	"editorStyle": "file:./editor.css",
-	"style": "file:./timeline.css"
+	"style": "file:./timeline.css",
+	"viewScript": "blogfeatures-timeline-view"
 }

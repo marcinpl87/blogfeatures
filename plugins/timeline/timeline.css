@@ -1,277 +1,317 @@
-/* Timeline cards for .m-custom-timeline.
-   The column on this site is narrow, so each half stays inside the timeline:
-   the card fills one side, the date sits on the other, and the dot is on the line. */
+/* Kalendarium: the calendar block (.bf-kal) and the "Najbliższe wydarzenie" block (.bf-kal-next).
+   Fonts come from fonts/ through the theme's font list (timeline_add_fonts in timeline.php). */
 
-.m-custom-timeline.sh-timeline-2 {
-	position: relative;
-	cursor: default;
+.bf-kal,
+.bf-kal-next {
+	--bf-kal-navy: #2e394b;
+	--bf-kal-gold: #bf9d6d;
+	--bf-kal-line: #dddddd;
+	--bf-kal-sans: var(--wp--preset--font-family--montserrat, Montserrat, sans-serif);
+	--bf-kal-serif: var(--wp--preset--font-family--libertinus-sans, "Libertinus Sans", serif);
 	box-sizing: border-box;
-}
-
-.m-custom-timeline.sh-timeline-2 *,
-.m-custom-timeline.sh-timeline-2 *::before,
-.m-custom-timeline.sh-timeline-2 *::after {
-	box-sizing: border-box;
-}
-
-.m-custom-timeline.sh-timeline-2 .sh-table {
-	display: table;
-	width: 100%;
-}
-
-.m-custom-timeline.sh-timeline-2 .sh-table-cell {
-	display: table-cell;
-	vertical-align: middle;
-	float: none !important;
-}
-
-.m-custom-timeline.sh-timeline-2 .sh-timeline-image {
-	display: none !important;
-}
-
-.m-custom-timeline.sh-timeline-2 .sh-timeline-item {
-	width: 100%;
-	float: left;
-}
-
-.m-custom-timeline.sh-timeline-2 .sh-timeline-item:first-child > div {
-	margin-top: 0 !important;
-}
-
-.m-custom-timeline.sh-timeline-2 .sh-timeline-item:last-child {
-	margin-bottom: 10px;
-}
-
-.m-custom-timeline.sh-timeline-2 h3 {
-	margin: 0 0 8px;
+	color: var(--bf-kal-navy);
+	font-family: var(--bf-kal-sans);
 	font-size: 16px;
-	line-height: 1.35;
-	font-weight: 600;
+	line-height: 1.5;
 }
 
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box h3 a {
-	color: #111;
-	text-decoration: underline;
+.bf-kal *,
+.bf-kal *::before,
+.bf-kal *::after,
+.bf-kal-next * {
+	box-sizing: border-box;
 }
 
-.m-custom-timeline.sh-timeline-2 .sh-timeline-content,
-.m-custom-timeline.sh-timeline-2 .sh-timeline-content p {
+.bf-kal [hidden] {
+	display: none !important;
+}
+
+.bf-kal {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+/* Filter bars */
+
+.bf-kal-nav {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.bf-kal-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.bf-kal-pill,
+.bf-kal-month-btn {
 	margin: 0;
-	color: #6a6a6a;
+	border: 1px solid var(--bf-kal-line);
+	border-bottom: 3px solid var(--bf-kal-line);
+	border-radius: 0;
+	color: var(--bf-kal-navy);
+	cursor: pointer;
+	letter-spacing: normal;
 }
 
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-right,
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-right h3,
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-right .sh-timeline-content,
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-right .sh-timeline-content p {
-	text-align: right;
+.bf-kal-pill {
+	min-height: 44px;
+	padding: 0 18px;
+	background: #fff;
+	font-family: var(--bf-kal-serif);
+	font-size: 14px;
+	font-weight: 700;
+	text-transform: uppercase;
 }
 
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-left,
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-left h3,
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-left .sh-timeline-content,
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-left .sh-timeline-content p {
-	text-align: left;
+.bf-kal-month-btn {
+	flex: 1 1 72px;
+	min-height: 56px;
+	padding: 4px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+	background: transparent;
+	font-family: var(--bf-kal-sans);
+	font-size: 14px;
+	line-height: 1.3;
 }
 
-.m-custom-timeline.sh-timeline-2 .sh-timeline-item > div {
-	float: left;
-	width: 50%;
-	position: relative;
-	padding: 0 48px 0 0;
-	min-height: 60px;
+.bf-kal-month-btn.has-events {
+	background: #fff;
+	border-bottom-color: var(--bf-kal-gold);
 }
 
-.m-custom-timeline.sh-timeline-2 > .sh-timeline-item:nth-child(2n) > div {
-	float: right;
-	padding: 0 0 0 48px;
+.bf-kal-pill[aria-pressed="true"],
+.bf-kal-month-btn[aria-pressed="true"] {
+	background: var(--bf-kal-navy);
+	border-color: var(--bf-kal-navy);
+	border-bottom-color: var(--bf-kal-gold);
+	color: var(--bf-kal-gold);
 }
 
-.m-custom-timeline.sh-timeline-2::before {
-	position: absolute;
-	left: 50%;
-	top: 0;
+/* No focus outlines (the site-wide reset in style-guide.php covers this too). */
+.bf-kal :focus,
+.bf-kal-next :focus {
+	outline: none;
+}
+
+.bf-kal-month-name {
+	font-weight: 700;
+}
+
+.bf-kal-month-count {
+	font-size: 12px;
+}
+
+.bf-kal-legend {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	font-size: 14px;
+}
+
+.bf-kal-legend::before {
+	content: "";
+	flex: none;
+	width: 16px;
+	height: 16px;
+	background: linear-gradient(270deg, #fff 0%, #b8e6f2 100%);
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+/* Event list */
+
+.bf-kal-list,
+.bf-kal-year {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.bf-kal .bf-kal-year-title {
+	margin: 16px 0 0;
+	padding-bottom: 10px;
+	border-bottom: 3px solid var(--bf-kal-gold);
+	color: var(--bf-kal-navy);
+	font-family: var(--bf-kal-serif);
+	font-size: clamp(28px, 4vw, 36px);
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.bf-kal-month {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	padding-top: 8px;
+}
+
+.bf-kal .bf-kal-month-title {
+	flex: 1 1 160px;
+	max-width: 220px;
+	margin: 0;
+	color: var(--bf-kal-navy);
+	font-family: var(--bf-kal-serif);
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.bf-kal-month-title::after {
 	content: "";
 	display: block;
-	width: 5px;
-	height: 100%;
-	margin-left: -2.5px;
-	background: rgba(172, 172, 172, 0.45);
-	z-index: 1;
-	border-radius: 5px;
+	width: 48px;
+	height: 3px;
+	margin-top: 8px;
+	background: var(--bf-kal-gold);
 }
 
-.m-custom-timeline.sh-timeline-2::after {
-	clear: both;
-	content: "";
-	display: block;
+.bf-kal-cards {
+	flex: 999 1 260px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
 }
 
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box {
-	width: 100%;
-	padding: 8px 5px;
-	display: block;
-	position: relative;
-	margin: 0 0 28px;
-	background-color: #fff;
-	box-shadow: 0 3px 13px 1px rgba(0, 0, 0, 0.12);
-	z-index: 2;
+.bf-kal-card {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+	padding: 20px;
+	background: #fff;
+	box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
 }
 
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-left {
-	display: none !important;
-}
-
-.m-custom-timeline.sh-timeline-2 > div:nth-child(2n) .sh-timeline-box-right {
-	display: none !important;
-}
-
-.m-custom-timeline.sh-timeline-2 > div:nth-child(2n) .sh-timeline-box-left {
-	display: block !important;
-}
-
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-left.highlight {
-	background: linear-gradient(90deg, #fff 0%, #b8e6f2 100%);
-}
-
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-right.highlight {
+.bf-kal-card.is-highlighted {
 	background: linear-gradient(270deg, #fff 0%, #b8e6f2 100%);
 }
 
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-circle {
-	width: 22px;
-	height: 22px;
-	position: absolute;
-	top: 26px;
-	border: 4px solid #fff;
-	border-radius: 100%;
-	background-color: #47c9e5;
-	z-index: 3;
-	box-shadow: 0 2px 3px 1px rgba(0, 0, 0, 0.18);
-	margin: 0;
+.bf-kal-card.is-done {
+	background: #f3f3f2;
 }
 
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-right .sh-timeline-box-circle {
-	left: auto;
-	right: -59px;
+.bf-kal-date {
+	flex: 0 0 96px;
+	display: flex;
+	flex-direction: column;
 }
 
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-left .sh-timeline-box-circle {
-	right: auto;
-	left: -59px;
-}
-
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-tale {
-	content: "";
-	position: absolute;
-	top: 31px;
-	width: 0;
-	height: 0;
-	border: 0;
-	z-index: 3;
-	transform: none;
-	box-shadow: none;
-}
-
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-right .sh-timeline-box-tale {
-	right: -10px;
-	left: auto;
-	border-top: 7px solid transparent;
-	border-bottom: 7px solid transparent;
-	border-left: 10px solid #fff;
-	filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.12));
-}
-
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-left .sh-timeline-box-tale {
-	left: -10px;
-	right: auto;
-	border-top: 7px solid transparent;
-	border-bottom: 7px solid transparent;
-	border-right: 10px solid #fff;
-	filter: drop-shadow(-1px 1px 1px rgba(0, 0, 0, 0.12));
-}
-
-.m-custom-timeline.sh-timeline-2 .sh-timeline-date {
-	position: absolute;
-	top: 30px;
-	width: 100%;
-	margin: 0;
-	padding: 0;
-	color: #3f3f3f;
-	font-weight: bold;
-	font-size: 14px;
+.bf-kal-days {
+	font-size: 22px;
+	font-weight: 700;
 	line-height: 1.3;
-	z-index: 2;
+	white-space: nowrap;
 }
 
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-right .sh-timeline-date {
-	left: 100%;
-	right: auto;
-	padding-left: 72px;
-	text-align: left;
+.bf-kal-mon {
+	font-size: 13px;
+	line-height: 1.4;
 }
 
-.m-custom-timeline.sh-timeline-2 .sh-timeline-box-left .sh-timeline-date {
-	right: 100%;
-	left: auto;
-	padding-right: 72px;
-	text-align: right;
+.bf-kal-main {
+	/* Wide enough that on a phone the title gets its own row and the tag drops below. */
+	flex: 1 1 240px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
 }
 
-.m-custom-timeline.sh-timeline-2 .sh-timeline-content-container {
-	padding: 16px 22px 18px;
+.bf-kal .bf-kal-title {
+	margin: 0;
+	color: var(--bf-kal-gold);
+	font-family: var(--bf-kal-serif);
+	font-size: 19px;
+	font-weight: 700;
+	line-height: 1.35;
 }
 
-.m-custom-timeline.sh-timeline-2 .sh-timeline-content-full {
-	width: 100%;
+.bf-kal-title a,
+.bf-kal-extra a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
 }
 
-@media (max-width: 781px) {
-	.m-custom-timeline.sh-timeline-2 .sh-timeline-item > div,
-	.m-custom-timeline.sh-timeline-2 > .sh-timeline-item:nth-child(2n) > div {
-		float: none;
-		width: 100%;
-		padding: 36px 0 0 28px;
-		text-align: left;
-	}
+.bf-kal-place,
+.bf-kal-extra {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.5;
+}
 
-	.m-custom-timeline.sh-timeline-2::before {
-		left: 8px;
-		margin-left: 0;
-	}
+.bf-kal-extra {
+	font-size: 14px;
+	overflow-wrap: anywhere;
+}
 
-	.m-custom-timeline.sh-timeline-2 .sh-timeline-box-right {
-		display: none !important;
-	}
+.bf-kal-tag {
+	padding: 4px 12px;
+	border: 1px solid var(--bf-kal-gold);
+	background: #fff;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.4;
+}
 
-	.m-custom-timeline.sh-timeline-2 .sh-timeline-box-left,
-	.m-custom-timeline.sh-timeline-2 > div:nth-child(2n) .sh-timeline-box-left {
-		display: block !important;
-	}
+.bf-kal-empty {
+	margin: 0;
+	padding: 32px;
+	background: #fff;
+	text-align: center;
+}
 
-	.m-custom-timeline.sh-timeline-2 .sh-timeline-box-left .sh-timeline-box-circle {
-		left: -25px;
-		top: -22px;
-	}
+/* "Najbliższe wydarzenie" */
 
-	.m-custom-timeline.sh-timeline-2 .sh-timeline-date,
-	.m-custom-timeline.sh-timeline-2 .sh-timeline-box-left .sh-timeline-date,
-	.m-custom-timeline.sh-timeline-2 .sh-timeline-box-right .sh-timeline-date {
-		left: 0;
-		right: auto;
-		top: -28px;
-		width: auto;
-		padding: 0;
-		text-align: left;
-	}
+.bf-kal-next {
+	/* Small basis so it stays beside a long page heading in a wrapping flex row; grows up to 420px. */
+	flex: 1 1 300px;
+	max-width: 420px;
+	padding: 24px;
+	border-top: 3px solid var(--bf-kal-gold);
+	background: var(--bf-kal-navy);
+	color: var(--bf-kal-gold);
+}
 
-	.m-custom-timeline.sh-timeline-2 h3,
-	.m-custom-timeline.sh-timeline-2 .sh-timeline-content,
-	.m-custom-timeline.sh-timeline-2 .sh-timeline-content p {
-		text-align: left;
-	}
+.bf-kal-next p {
+	margin: 0;
+}
 
-	.m-custom-timeline.sh-timeline-2 .sh-timeline-box-tale {
-		display: none;
-	}
+.bf-kal-next .bf-kal-next-label {
+	font-size: 13px;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.bf-kal-next .bf-kal-next-title {
+	display: block;
+	margin: 8px 0;
+	color: var(--bf-kal-gold);
+	font-family: var(--bf-kal-serif);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.bf-kal-next a.bf-kal-next-title {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.bf-kal-next .bf-kal-next-meta {
+	font-size: 15px;
+}
+
+.bf-kal-next.is-empty {
+	color: #fff;
+	font-size: 15px;
 }
